@@ -1,0 +1,81 @@
+:root {
+  --dark: #171519;
+  --light: #f3f0e7;
+  --bg: var(--dark);
+  --text: var(--light);
+  --line: color-mix(in srgb, var(--text) 16%, transparent);
+  --ease: cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+:root[data-theme='light'] {
+  --bg: var(--light);
+  --text: var(--dark);
+  --line: color-mix(in srgb, var(--text) 16%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.5;
+  transition: background 0.4s, color 0.4s;
+}
+
+h1,
+h2,
+h3,
+.logo span,
+.stat strong {
+  font-family: Outfit, sans-serif;
+  line-height: 1.2;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+a {
+  color: inherit;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
