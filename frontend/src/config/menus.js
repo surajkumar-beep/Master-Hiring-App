@@ -28,6 +28,7 @@ export const MENUS = {
     ['Users', 'users', Users],
     ['Companies', 'companies', Building2],
     ['Jobs', 'jobs', Briefcase],
+    ['Categories', 'categories', FileText],
     ['Reports', 'reports', ShieldAlert],
     ['Analytics', 'analytics', BarChart3],
   ],

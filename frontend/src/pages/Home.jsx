@@ -45,7 +45,8 @@ export default function Home({ signedIn }) {
 
   const search = (e) => {
     e.preventDefault();
-    navigate(signedIn ? '/dashboard/find-jobs' : '/register');
+    const values = new URLSearchParams(new FormData(e.target));
+    navigate(signedIn ? `/dashboard/find-jobs?${values}` : '/register');
   };
 
   return (
@@ -74,11 +75,11 @@ export default function Home({ signedIn }) {
           <form className="search" onSubmit={search}>
             <label>
               <Search size={18} />
-              <input placeholder="Job title or skill" aria-label="Job title or skill" />
+              <input name="q" placeholder="Job title or skill" aria-label="Job title or skill" />
             </label>
             <label>
               <MapPin size={18} />
-              <input placeholder="Location" aria-label="Location" />
+              <input name="location" placeholder="Location" aria-label="Location" />
             </label>
             <button className="btn">Find jobs</button>
           </form>
