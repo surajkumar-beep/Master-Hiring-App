@@ -1,0 +1,55 @@
+import {
+  LayoutDashboard, Briefcase, FileText, Bookmark, User, MessageSquare,
+  Building2, Users, Calendar, BarChart3, ShieldAlert,
+} from 'lucide-react';
+
+export const MENUS = {
+  SEEKER: [
+    ['Dashboard', '', LayoutDashboard],
+    ['Find jobs', 'find-jobs', Briefcase],
+    ['Applications', 'applications', FileText],
+    ['Saved jobs', 'saved-jobs', Bookmark],
+    ['Interviews', 'interviews', Calendar],
+    ['Messages', 'messages', MessageSquare],
+    ['Resumes', 'resumes', FileText],
+    ['Profile', 'profile', User],
+  ],
+  RECRUITER: [
+    ['Dashboard', '', LayoutDashboard],
+    ['Company', 'company', Building2],
+    ['Manage jobs', 'manage-jobs', Briefcase],
+    ['Applications', 'applications', FileText],
+    ['Interviews', 'interviews', Calendar],
+    ['Messages', 'messages', MessageSquare],
+    ['Analytics', 'analytics', BarChart3],
+  ],
+  ADMIN: [
+    ['Dashboard', '', LayoutDashboard],
+    ['Users', 'users', Users],
+    ['Companies', 'companies', Building2],
+    ['Jobs', 'jobs', Briefcase],
+    ['Reports', 'reports', ShieldAlert],
+    ['Analytics', 'analytics', BarChart3],
+  ],
+};
+
+export const STATS = {
+  SEEKER: [
+    ['Applications', FileText],
+    ['Saved jobs', Bookmark],
+    ['Interviews', Calendar],
+    ['Messages', MessageSquare],
+  ],
+  RECRUITER: [
+    ['Active jobs', Briefcase],
+    ['Applications', FileText],
+    ['Shortlisted', Users],
+    ['Interviews', Calendar],
+  ],
+  ADMIN: [
+    ['Users', Users],
+    ['Companies', Building2],
+    ['Jobs', Briefcase],
+    ['Reports', ShieldAlert],
+  ],
+};

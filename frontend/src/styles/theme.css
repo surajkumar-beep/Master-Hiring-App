@@ -1,16 +1,26 @@
 :root {
   --dark: #171519;
   --light: #f3f0e7;
-  --bg: var(--dark);
-  --text: var(--light);
-  --line: color-mix(in srgb, var(--text) 16%, transparent);
+  --bg: #171519;
+  --side: #1c1a1f;
+  --surface: #211f24;
+  --field: #2b282f;
+  --text: #f3f0e7;
+  --line: rgba(243, 240, 231, 0.13);
+  --shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
   --ease: cubic-bezier(0.77, 0, 0.18, 1);
+  color-scheme: dark;
 }
 
 :root[data-theme='light'] {
-  --bg: var(--light);
-  --text: var(--dark);
-  --line: color-mix(in srgb, var(--text) 16%, transparent);
+  --bg: #f3f0e7;
+  --side: #faf8f2;
+  --surface: #fcfbf7;
+  --field: #ebe7dc;
+  --text: #171519;
+  --line: rgba(23, 21, 25, 0.12);
+  --shadow: 0 14px 32px rgba(23, 21, 25, 0.08);
+  color-scheme: light;
 }
 
 * {

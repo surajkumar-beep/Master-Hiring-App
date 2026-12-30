@@ -6,6 +6,7 @@ import { X } from 'lucide-react';
 import { firebaseAuth, google } from '../services/firebase.js';
 import { api } from '../services/api.js';
 import ThemeToggle from '../components/ThemeToggle.jsx';
+import Select from '../components/Select.jsx';
 
 const STRONG = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,72}$/;
 
@@ -68,10 +69,16 @@ const WeakPassword = ({ onClose }) =>
     document.body
   );
 
+const PLACEHOLDERS = {
+  'Full name': 'Enter your full name',
+  Email: 'Enter your email',
+  '6-digit code': 'Enter the 6-digit code',
+};
+
 const Field = ({ label, ...props }) => (
   <label className="field">
     <span>{label}</span>
-    <input required {...props} />
+    <input required placeholder={PLACEHOLDERS[label]} {...props} />
   </label>
 );
 
@@ -92,7 +99,12 @@ function Password({ label = 'Password', ...props }) {
     <label className="field">
       <span>{label}</span>
       <div className="password">
-        <input required type={show ? 'text' : 'password'} {...props} />
+        <input
+            required
+            type={show ? 'text' : 'password'}
+            placeholder={label === 'Password' ? 'Enter your password' : 'Enter a new password'}
+            {...props}
+            />
         <button type="button" onClick={() => setShow(!show)}>
           {show ? 'Hide' : 'Show'}
         </button>
@@ -101,14 +113,16 @@ function Password({ label = 'Password', ...props }) {
   );
 }
 
-const RoleSelect = (props) => (
-  <label className="field">
+const RoleSelect = ({ value, onChange }) => (
+  <div className="field">
     <span>I am a</span>
-    <select {...props}>
-      <option value="SEEKER">Job seeker</option>
-      <option value="RECRUITER">Recruiter</option>
-    </select>
-  </label>
+    <Select
+      label="I am a"
+      value={value}
+      options={[['SEEKER', 'Job seeker'], ['RECRUITER', 'Recruiter']]}
+      onChange={(role) => onChange({ target: { value: role } })}
+    />
+  </div>
 );
 
 const Messages = ({ form }) => (

@@ -1,45 +1,19 @@
 import { useState } from 'react';
-import {
-  LayoutDashboard, Briefcase, FileText, Bookmark, User, MessageSquare, Bell, LogOut,
-  ChevronLeft, Building2, Users, Calendar, BarChart3, ShieldAlert, Inbox,
-} from 'lucide-react';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { Bell, LogOut, ChevronLeft, Inbox } from 'lucide-react';
 import ThemeToggle from '../components/ThemeToggle.jsx';
-
-const MENUS = {
-  SEEKER: [
-    ['Dashboard', LayoutDashboard], ['Find jobs', Briefcase], ['Applications', FileText],
-    ['Saved jobs', Bookmark], ['Messages', MessageSquare], ['Profile', User],
-  ],
-  RECRUITER: [
-    ['Dashboard', LayoutDashboard], ['Company', Building2], ['Manage jobs', Briefcase],
-    ['Applications', FileText], ['Messages', MessageSquare], ['Analytics', BarChart3],
-  ],
-  ADMIN: [
-    ['Dashboard', LayoutDashboard], ['Users', Users], ['Companies', Building2],
-    ['Jobs', Briefcase], ['Reports', ShieldAlert], ['Analytics', BarChart3],
-  ],
-};
-
-const STATS = {
-  SEEKER: [
-    ['Applications', FileText], ['Saved jobs', Bookmark],
-    ['Interviews', Calendar], ['Messages', MessageSquare],
-  ],
-  RECRUITER: [
-    ['Active jobs', Briefcase], ['Applications', FileText],
-    ['Shortlisted', Users], ['Interviews', Calendar],
-  ],
-  ADMIN: [
-    ['Users', Users], ['Companies', Building2], ['Jobs', Briefcase], ['Reports', ShieldAlert],
-  ],
-};
+import { MENUS, STATS } from '../config/menus.js';
+import { PAGES } from './registry.js';
 
 export default function Dashboard({ profile, onLogout }) {
-  const [page, setPage] = useState(0);
+  const { slug = '' } = useParams();
   const [closed, setClosed] = useState(false);
   const [bell, setBell] = useState(false);
 
   const menu = MENUS[profile.role];
+  const page = menu.findIndex((item) => item[1] === slug);
+  if (page < 0) return <Navigate to="/dashboard" replace />;
+  const Page = PAGES[slug];
   const name = profile.full_name;
   const initials = name.split(' ').slice(0, 2).map((word) => word[0]).join('').toUpperCase();
   const hour = new Date().getHours();
@@ -57,11 +31,17 @@ export default function Dashboard({ profile, onLogout }) {
         </div>
         <nav style={{ '--active': page }}>
           <i className="indicator" />
-          {menu.map(([label, Icon], i) => (
-            <button key={label} title={label} className={i === page ? 'active' : ''} onClick={() => setPage(i)}>
+          {menu.map(([label, path, Icon], i) => (
+            <Link
+              key={label}
+              title={label}
+              to={`/dashboard/${path}`}
+              className={i === page ? 'active' : ''}
+              onClick={() => setBell(false)}
+            >
               <Icon size={20} />
               <span>{label}</span>
-            </button>
+            </Link>
           ))}
         </nav>
         <button className="logout" onClick={onLogout} title="Log out">
@@ -74,6 +54,7 @@ export default function Dashboard({ profile, onLogout }) {
         <header className="topbar">
           <strong>{menu[page][0]}</strong>
           <div className="actions">
+            <Link className="home-text" to="/">Home</Link>
             <button className="icon-btn" onClick={() => setBell(!bell)} aria-label="Notifications">
               <Bell size={18} />
             </button>
@@ -104,13 +85,17 @@ export default function Dashboard({ profile, onLogout }) {
               </div>
             </>
           )}
-          <section className="panel">
-            <b className="empty-icon"><Inbox /></b>
-            <h3>{page === 0 ? 'All caught up' : `${menu[page][0]} is coming soon`}</h3>
-            <p className="muted">
-              {page === 0 ? 'Nothing needs your attention right now.' : 'We will build this in a later step.'}
-            </p>
-          </section>
+          {Page ? (
+            <Page />
+            ) : (
+            <section className="panel">
+                <b className="empty-icon"><Inbox /></b>
+                <h3>{page === 0 ? 'All caught up' : `${menu[page][0]} is coming soon`}</h3>
+                <p className="muted">
+                {page === 0 ? 'Nothing needs your attention right now.' : 'We will build this in a later step.'}
+                </p>
+            </section>
+            )}
         </main>
       </div>
     </div>
