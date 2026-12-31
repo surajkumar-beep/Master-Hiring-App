@@ -8,6 +8,8 @@ import { resumes } from './routes/resumes.js';
 import { categories } from './routes/categories.js';
 import { manageJobs } from './routes/manageJobs.js';
 import { jobs } from './routes/jobs.js';
+import { applications } from './routes/applications.js';
+import { interviews } from './routes/interviews.js';
 export const app = express();
 
 app.use(cors({ origin: process.env.CLIENT_URL }));
@@ -19,6 +21,8 @@ app.use('/api/resumes', resumes);
 app.use('/api/categories', categories);
 app.use('/api/manage-jobs', manageJobs);
 app.use('/api/jobs', jobs);
+app.use('/api/applications', applications);
+app.use('/api/interviews', interviews);
 app.get('/api/health', async (req, res) => {
   const { rows } = await query('SELECT current_database() AS database');
   res.json({ success: true, data: rows[0] });

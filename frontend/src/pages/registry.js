@@ -5,6 +5,8 @@ import ManageJobs from './ManageJobs.jsx';
 import Categories from './Categories.jsx';
 import FindJobs from './FindJobs.jsx';
 import SavedJobs from './SavedJobs.jsx';
+import Applications from './Applications.jsx';
+import Interviews from './Interviews.jsx';
 
 export const PAGES = {
   profile: Profile,
@@ -14,4 +16,6 @@ export const PAGES = {
   categories: Categories,
   'find-jobs': FindJobs,
   'saved-jobs': SavedJobs,
+  applications: Applications,
+  interviews: Interviews,
 };

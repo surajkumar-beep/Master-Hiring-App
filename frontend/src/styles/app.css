@@ -1361,3 +1361,85 @@ nav a:not(.active):hover {
     opacity: 0;
   }
 }
+
+.entry .aligned {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.apply-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.apply-row .select {
+  flex: 1 1 260px;
+}
+
+a.text-btn {
+  text-decoration: underline;
+}
+
+.entry .record-grid {
+  display: grid;
+  grid-template-columns: var(--columns);
+  gap: 1rem 1.5rem;
+}
+
+.entry .aligned {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.entry .aligned > div {
+  overflow-wrap: anywhere;
+}
+
+.part {
+  display: grid;
+  gap: 0.8rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.part h4 {
+  font-family: Outfit, sans-serif;
+  font-size: 1.05rem;
+}
+
+.justify {
+  text-align: justify;
+}
+
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.platforms a {
+  font-weight: 600;
+  text-decoration: none;
+  transition: translate 0.25s, border-color 0.25s;
+}
+
+.platforms a:hover {
+  border-color: var(--text);
+  translate: 0 -3px;
+}
+
+@media (max-width: 820px) {
+  .entry .record-grid,
+  .entry .aligned {
+    grid-template-columns: 1fr 1fr;
+  }
+}

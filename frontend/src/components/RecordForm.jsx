@@ -33,6 +33,10 @@ const PLACEHOLDERS = {
   salary_max: 'e.g. 600000',
   experience: 'e.g. 0, 2 or 1-2',
   deadline: 'Select the last date to apply',
+  date: 'Select the interview date',
+  meeting_link: 'https://meet.google.com/...',
+  venue: 'Enter the interview address',
+  notes: 'Anything the candidate should know'
 };
 
 function validate(values, fields) {

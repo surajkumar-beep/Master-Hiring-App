@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { MapPin, Briefcase, IndianRupee, Clock, Calendar, Building2 } from 'lucide-react';
 import useData from './useData.js';
 import { api } from '../services/api.js';
+import ApplyBox from './ApplyBox.jsx';
 
 const money = (value) => `₹${value.toLocaleString('en-IN')}`;
 
@@ -130,6 +131,8 @@ export function JobDetails({ id }) {
             </div>
             <SaveButton job={job} reload={reload} className="btn" />
           </section>
+
+          <ApplyBox job={job} />
 
           <section className="block">
             <h3>Overview</h3>

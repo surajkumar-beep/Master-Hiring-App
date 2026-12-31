@@ -86,7 +86,7 @@ export default function Dashboard({ profile, onLogout }) {
             </>
           )}
           {Page ? (
-            <Page />
+            <Page profile={profile} />
             ) : (
             <section className="panel">
                 <b className="empty-icon"><Inbox /></b>

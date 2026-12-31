@@ -94,6 +94,10 @@ resumes.put('/:id/default', async (req, res) => {
 
 resumes.delete('/:id', async (req, res) => {
   const resume = await findOwn(req);
+  const used = await query('SELECT 1 FROM applications WHERE resume_id = $1 LIMIT 1', [resume.id]);
+  if (used.rowCount) {
+    throw fail(409, 'This resume was sent with a job application, so it cannot be deleted');
+  }
   const { error } = await bucket.remove([resume.file_path]);
   if (error) throw fail(502, 'Could not delete the file');
 

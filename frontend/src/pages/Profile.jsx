@@ -16,6 +16,7 @@ const DETAILS = [
 const EDUCATION = {
   key: 'educations',
   title: 'Education',
+  columns: '1.6fr 1.6fr 1.8fr 1fr 1fr 0.6fr',
   fields: [
     ['institute', 'Institute *'],
     ['degree', 'Degree *'],
@@ -29,6 +30,7 @@ const EDUCATION = {
 const EXPERIENCE = {
   key: 'experiences',
   title: 'Experience',
+  columns: '1.5fr 2fr 1fr 1fr',
   fields: [
     ['company_name', 'Company *'],
     ['title', 'Job title *'],
@@ -41,6 +43,7 @@ const EXPERIENCE = {
 const CERTIFICATES = {
   key: 'certifications',
   title: 'Certificates',
+  columns: '1.5fr 1.3fr 1fr 2fr',
   fields: [
     ['name', 'Certificate name *'],
     ['issuer', 'Issued by *'],
@@ -118,7 +121,7 @@ function Section({ section, items, reload, remove, optional }) {
 
       {items.map((item) => (
         <div className="entry" key={item.id}>
-          <dl>
+          <dl className="record-grid" style={{ '--columns': section.columns }}>
             {section.fields
               .filter(([, , type]) => type !== 'textarea')
               .map(([name, title, type]) => (
