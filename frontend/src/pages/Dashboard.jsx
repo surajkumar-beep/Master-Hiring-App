@@ -4,6 +4,7 @@ import { Bell, LogOut, ChevronLeft, Inbox } from 'lucide-react';
 import ThemeToggle from '../components/ThemeToggle.jsx';
 import { MENUS, STATS } from '../config/menus.js';
 import { PAGES } from './registry.js';
+import NotificationBell from '../components/NotificationBell.jsx';
 
 export default function Dashboard({ profile, onLogout }) {
   const { slug = '' } = useParams();
@@ -55,10 +56,7 @@ export default function Dashboard({ profile, onLogout }) {
           <strong>{menu[page][0]}</strong>
           <div className="actions">
             <Link className="home-text" to="/">Home</Link>
-            <button className="icon-btn" onClick={() => setBell(!bell)} aria-label="Notifications">
-              <Bell size={18} />
-            </button>
-            {bell && <div className="dropdown">No notifications yet</div>}
+            <NotificationBell />
             <ThemeToggle fallback="dark" />
             <div className="chip">
               <b>{initials}</b>

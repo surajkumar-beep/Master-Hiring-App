@@ -7,6 +7,11 @@ import FindJobs from './FindJobs.jsx';
 import SavedJobs from './SavedJobs.jsx';
 import Applications from './Applications.jsx';
 import Interviews from './Interviews.jsx';
+import Notifications from './Notifications.jsx';
+import Messages from './Messages.jsx';
+import Candidates from './Candidates.jsx';
+import CompanyReviews from './CompanyReviews.jsx';
+import Reports from './Reports.jsx';
 
 export const PAGES = {
   profile: Profile,
@@ -18,4 +23,9 @@ export const PAGES = {
   'saved-jobs': SavedJobs,
   applications: Applications,
   interviews: Interviews,
+  notifications: Notifications,
+  messages: Messages,
+  candidates: Candidates,
+  'company-reviews': CompanyReviews,
+  reports: Reports,
 };

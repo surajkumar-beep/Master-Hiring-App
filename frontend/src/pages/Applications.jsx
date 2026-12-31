@@ -1,8 +1,11 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import useData from '../components/useData.js';
 import Select from '../components/Select.jsx';
 import Row, { label, dateTime } from '../components/Row.jsx';
+import {
+  Avatar, Part, Records, day, isLink, educationColumns, experienceColumns,
+} from '../components/Parts.jsx';
 import { api } from '../services/api.js';
 
 const STATUSES = [
@@ -15,29 +18,6 @@ const ACTIONS = {
   SELECTED: 'Select',
   REJECTED: 'Reject',
 };
-
-const day = (value) =>
-  value
-    ? new Date(`${value}T00:00:00`).toLocaleDateString('en-IN', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-      })
-    : 'Not added';
-
-const isLink = (url) => /^https?:\/\//i.test(url || '');
-
-const Part = ({ title, children }) => (
-  <div className="part">
-    <h4>{title}</h4>
-    {children}
-  </div>
-);
-
-function Records({ items, columns }) {
-  if (!items?.length) return <p className="muted">Not added</p>;
-  return items.map((item) => <Row key={item.id} items={columns(item)} />);
-}
 
 function Candidate({ item }) {
   const links = [
@@ -58,11 +38,9 @@ function Candidate({ item }) {
           ]}
         />
       </Part>
-
       <Part title="About me">
         <p className="job-text justify">{item.about || 'Not added'}</p>
       </Part>
-
       <Part title="Skills">
         <div className="tags">
           {item.skills?.map((skill) => (
@@ -70,35 +48,12 @@ function Candidate({ item }) {
           ))}
         </div>
       </Part>
-
       <Part title="Education">
-        <Records
-          items={item.education}
-          columns={(e) => [
-            ['Institute', e.institute],
-            ['Course', [e.degree, e.field].filter(Boolean).join(', ')],
-            ['Duration', `${day(e.start_date)} - ${day(e.end_date)}`],
-            ['Grade', e.grade],
-          ]}
-        />
+        <Records items={item.education} columns={educationColumns} />
       </Part>
-
       <Part title="Experience">
-        {item.experience?.length ? (
-          <Records
-            items={item.experience}
-            columns={(x) => [
-              ['Company', x.company_name],
-              ['Job title', x.title],
-              ['Start date', day(x.start_date)],
-              ['End date', day(x.end_date)],
-            ]}
-          />
-        ) : (
-          <p>Fresher</p>
-        )}
+        <Records items={item.experience} columns={experienceColumns} empty="Fresher" />
       </Part>
-
       <Part title="Certificates">
         <Records
           items={item.certificates}
@@ -115,7 +70,6 @@ function Candidate({ item }) {
           ]}
         />
       </Part>
-
       <Part title="Get to know more about me">
         {!links.length && <p className="muted">No online platforms added</p>}
         <div className="platforms">
@@ -133,10 +87,12 @@ function Candidate({ item }) {
 export default function Applications({ profile }) {
   const { data, error, setError, reload } = useData('/applications');
   const [filter, setFilter] = useState('');
+  const [params, setParams] = useSearchParams();
   const isRecruiter = profile.role === 'RECRUITER';
 
   if (!data) return <p className={error ? 'error' : 'muted'}>{error || 'Loading...'}</p>;
 
+  const selected = isRecruiter ? data.find((item) => item.id === params.get('view')) : null;
   const list = data.filter((item) => !filter || item.status === filter);
 
   const run = async (task) => {
@@ -166,6 +122,87 @@ export default function Applications({ profile }) {
     run(() => api(`/applications/${id}/withdraw`, {}, 'PUT'));
   };
 
+  const open = (id) => {
+    setParams({ view: id });
+    window.scrollTo(0, 0);
+  };
+
+  const card = (item) => (
+    <article className="entry" key={item.id}>
+      {isRecruiter ? (
+        <div className="review-head">
+          <Avatar name={item.full_name} />
+          <h3>{item.full_name}</h3>
+        </div>
+      ) : (
+        <h3>{item.job_title}</h3>
+      )}
+      <Row
+        items={[
+          isRecruiter ? ['Job', item.job_title] : ['Company', item.company],
+          ['Applied on', dateTime(item.created_at)],
+          ['Status', label(item.status)],
+          isRecruiter ? ['Location', item.location] : ['Resume', item.resume_title],
+        ]}
+      />
+
+      {isRecruiter && !selected && (
+        <div className="tags">
+          {item.skills?.map((skill) => (
+            <span className="tag" key={skill}>{skill}</span>
+          ))}
+        </div>
+      )}
+
+      {selected && item.status !== 'WITHDRAWN' && <Candidate item={item} />}
+
+      {(!isRecruiter || selected) && (
+        <Part title="Application timeline">
+          <ol className="timeline">
+            {item.history?.map((step) => (
+              <li className="tag" key={step.at}>
+                {label(step.status)} · {dateTime(step.at)}
+              </li>
+            ))}
+          </ol>
+        </Part>
+      )}
+
+      <div className="entry-actions">
+        {isRecruiter && !selected && (
+          <button className="text-btn" onClick={() => open(item.id)}>View details</button>
+        )}
+        {selected && item.status !== 'WITHDRAWN' && (
+          <button className="text-btn" onClick={() => download(item.id)}>Download resume</button>
+        )}
+        {selected &&
+          item.next.map((status) => (
+            <button className="text-btn" key={status} onClick={() => change(item.id, status)}>
+              {ACTIONS[status]}
+            </button>
+          ))}
+        {selected && ['SHORTLISTED', 'INTERVIEW'].includes(item.status) && (
+          <Link className="text-btn" to={`/dashboard/interviews?application=${item.id}`}>
+            Schedule interview
+          </Link>
+        )}
+        {!isRecruiter && !['SELECTED', 'REJECTED', 'WITHDRAWN'].includes(item.status) && (
+          <button className="text-btn" onClick={() => withdraw(item.id)}>Withdraw</button>
+        )}
+      </div>
+    </article>
+  );
+
+  if (selected) {
+    return (
+      <div className="stack">
+        <button className="text-btn" onClick={() => setParams({})}>Back to applications</button>
+        {error && <p className="error">{error}</p>}
+        {card(selected)}
+      </div>
+    );
+  }
+
   return (
     <div className="stack">
       <section className="block">
@@ -180,56 +217,9 @@ export default function Applications({ profile }) {
           />
         </div>
       </section>
-
       {error && <p className="error">{error}</p>}
       {!list.length && <p className="muted">No applications to show.</p>}
-
-      {list.map((item) => (
-        <article className="entry" key={item.id}>
-          <h3>{isRecruiter ? item.full_name : item.job_title}</h3>
-          <Row
-            items={[
-              isRecruiter ? ['Job', item.job_title] : ['Company', item.company],
-              ['Applied on', dateTime(item.created_at)],
-              ['Status', label(item.status)],
-              ...(isRecruiter ? [] : [['Resume', item.resume_title]]),
-            ]}
-          />
-          {isRecruiter && item.status !== 'WITHDRAWN' && <Candidate item={item} />}
-
-          <Part title="Application timeline">
-            <ol className="timeline">
-              {item.history?.map((step) => (
-                <li className="tag" key={step.at}>
-                  {label(step.status)} · {dateTime(step.at)}
-                </li>
-              ))}
-            </ol>
-          </Part>
-
-          <div className="entry-actions">
-            {isRecruiter && item.status !== 'WITHDRAWN' && (
-              <button className="text-btn" onClick={() => download(item.id)}>
-                Download resume
-              </button>
-            )}
-            {isRecruiter &&
-              item.next.map((status) => (
-                <button className="text-btn" key={status} onClick={() => change(item.id, status)}>
-                  {ACTIONS[status]}
-                </button>
-              ))}
-            {isRecruiter && ['SHORTLISTED', 'INTERVIEW'].includes(item.status) && (
-              <Link className="text-btn" to={`/dashboard/interviews?application=${item.id}`}>
-                Schedule interview
-              </Link>
-            )}
-            {!isRecruiter && !['SELECTED', 'REJECTED', 'WITHDRAWN'].includes(item.status) && (
-              <button className="text-btn" onClick={() => withdraw(item.id)}>Withdraw</button>
-            )}
-          </div>
-        </article>
-      ))}
+      {list.map(card)}
     </div>
   );
 }

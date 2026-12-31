@@ -36,7 +36,8 @@ const PLACEHOLDERS = {
   date: 'Select the interview date',
   meeting_link: 'https://meet.google.com/...',
   venue: 'Enter the interview address',
-  notes: 'Anything the candidate should know'
+  notes: 'Anything the candidate should know',
+  review: 'Share your experience with this company',
 };
 
 function validate(values, fields) {

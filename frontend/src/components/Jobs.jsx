@@ -4,6 +4,7 @@ import { MapPin, Briefcase, IndianRupee, Clock, Calendar, Building2 } from 'luci
 import useData from './useData.js';
 import { api } from '../services/api.js';
 import ApplyBox from './ApplyBox.jsx';
+import ReportButton from './ReportButton.jsx';
 
 const money = (value) => `₹${value.toLocaleString('en-IN')}`;
 
@@ -133,7 +134,7 @@ export function JobDetails({ id }) {
           </section>
 
           <ApplyBox job={job} />
-
+          <ReportButton target={{ job_id: job.id }} />
           <section className="block">
             <h3>Overview</h3>
             <Facts job={job} />

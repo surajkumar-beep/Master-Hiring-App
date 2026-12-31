@@ -1,34 +1,60 @@
-# Master Hiring - Step 1
+# Master Hiring
+A job portal for job seekers, recruiters and admins.
 
-## 1. Create the database (once)
-In pgAdmin: right-click Databases > Create > Database > name it `masterhire_db`.
+## Features
+- Email OTP and Google authentication
+- Seeker profiles and resume management
+- Company profiles and job posting
+- Job search, saved jobs and applications
+- Interview scheduling
+- Real-time messaging and notifications
+- Company reviews and reporting
 
-## 2. Backend
-    cd backend
-    npm install
-    copy .env.example .env      (Mac/Linux: cp .env.example .env)
-Put your PostgreSQL password in `.env`. If it has @, # or /, write %40, %23 or %2F.
+## Tech Stack
+React, Node.js, Express, PostgreSQL, Socket.IO, Firebase, Supabase and Brevo
 
-    npm run dev
-Expected: `Applied V1__create_users.sql` and `API running on http://localhost:5000`.
+## Setup
+1. Create a PostgreSQL database named `masterhire_db`.
+2. In Supabase, create a private bucket `resumes` and a public bucket `logos`.
+3. Add the environment variables.
 
-## 3. Frontend (second terminal)
-    cd frontend
-    npm install
-    copy .env.example .env      (Mac/Linux: cp .env.example .env)
-    npm run dev
-Open http://localhost:5173. It should say "Connected to masterhire_db".
+`backend/.env`
+```env
+PORT=5000
+CLIENT_URL=http://localhost:5173
+DATABASE_URL=postgresql://postgres:your_password@localhost:5432/masterhire_db
+OTP_SECRET=any_long_random_text
+BREVO_API_KEY=your_brevo_api_key
+BREVO_SENDER_EMAIL=your_verified_sender_email
+FIREBASE_PROJECT_ID=project_id_from_service_account_json
+FIREBASE_CLIENT_EMAIL=client_email_from_service_account_json
+FIREBASE_PRIVATE_KEY="private_key_from_service_account_json"
+SUPABASE_URL=your_supabase_project_url
+SUPABASE_SECRET_KEY=your_supabase_secret_key
+```
 
-## 4. Check in pgAdmin
-masterhire_db > Schemas > public > Tables (right-click > Refresh): `users`, `schema_migrations`.
+`frontend/.env`
+```env
+VITE_API_URL=http://localhost:5000/api
+VITE_FIREBASE_API_KEY=apiKey_from_firebase_web_config
+VITE_FIREBASE_AUTH_DOMAIN=authDomain_from_firebase_web_config
+VITE_FIREBASE_PROJECT_ID=projectId_from_firebase_web_config
+VITE_FIREBASE_APP_ID=appId_from_firebase_web_config
+```
 
-## What each file does
-- backend/src/server.js: runs migrations, then starts the server
-- backend/src/app.js: Express setup, routes, error handling
-- backend/src/config/db.js: PostgreSQL connection
-- backend/src/db/migrate.js: runs new SQL files once
-- backend/db/migration/: your SQL files (never edit an applied one; add V2, V3 ...)
-- frontend/src/main.jsx: starts React
-- frontend/src/App.jsx: pages and routes
-- frontend/src/services/api.js: calls to the backend
-- frontend/src/styles/theme.css, app.css: all the CSS
+## Run
+Backend:
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+Frontend:
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`.

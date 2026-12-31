@@ -2,6 +2,7 @@ import { useState } from 'react';
 import useData from '../components/useData.js';
 import RecordForm from '../components/RecordForm.jsx';
 import { api } from '../services/api.js';
+import Visibility from '../components/Visibility.jsx';
 
 const DETAILS = [
   ['headline', 'Headline *'],
@@ -199,6 +200,7 @@ export default function Profile() {
       </section>
 
       <section className="block">
+        <Visibility />
         <h3>Personal details</h3>
         <RecordForm
           fields={DETAILS}

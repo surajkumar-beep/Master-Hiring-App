@@ -1,6 +1,6 @@
 import {
-  LayoutDashboard, Briefcase, FileText, Bookmark, User, MessageSquare,
-  Building2, Users, Calendar, BarChart3, ShieldAlert,
+  LayoutDashboard, Briefcase, FileText, Bookmark, User, MessageSquare, Bell, Star,
+  Building2, Users, Calendar, BarChart3, ShieldAlert, UserSearch,
 } from 'lucide-react';
 
 export const MENUS = {
@@ -11,6 +11,8 @@ export const MENUS = {
     ['Saved jobs', 'saved-jobs', Bookmark],
     ['Interviews', 'interviews', Calendar],
     ['Messages', 'messages', MessageSquare],
+    ['Companies', 'company-reviews', Star],
+    ['Notifications', 'notifications', Bell],
     ['Resumes', 'resumes', FileText],
     ['Profile', 'profile', User],
   ],
@@ -19,8 +21,11 @@ export const MENUS = {
     ['Company', 'company', Building2],
     ['Manage jobs', 'manage-jobs', Briefcase],
     ['Applications', 'applications', FileText],
+    ['Find candidates', 'candidates', UserSearch],
     ['Interviews', 'interviews', Calendar],
     ['Messages', 'messages', MessageSquare],
+    ['Reviews', 'company-reviews', Star],
+    ['Notifications', 'notifications', Bell],
     ['Analytics', 'analytics', BarChart3],
   ],
   ADMIN: [
@@ -30,6 +35,7 @@ export const MENUS = {
     ['Jobs', 'jobs', Briefcase],
     ['Categories', 'categories', FileText],
     ['Reports', 'reports', ShieldAlert],
+    ['Notifications', 'notifications', Bell],
     ['Analytics', 'analytics', BarChart3],
   ],
 };
